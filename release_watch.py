@@ -67,10 +67,16 @@ def fetch_json(url, trace):
             with opener.open(request, timeout=5) as response:
                 status = response.status
                 body = response.read(LIMIT + 1)
+                event = {"action": "github_get", "url": url, "status": status, "attempt": attempt}
                 if len(body) > LIMIT:
+                    trace.append({**event, "decision": "stop", "reason": "response_too_large"})
                     raise ValueError("GitHub response exceeds the configured size limit.")
-                data = json.loads(body)
-                trace.append({"action": "github_get", "url": url, "status": status, "attempt": attempt})
+                try:
+                    data = json.loads(body)
+                except (json.JSONDecodeError, UnicodeDecodeError):
+                    trace.append({**event, "decision": "stop", "reason": "invalid_json"})
+                    raise ValueError("GitHub response was not valid JSON.") from None
+                trace.append(event)
                 return data
         except HTTPError as error:
             status = error.code

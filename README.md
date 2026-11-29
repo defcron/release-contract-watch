@@ -20,3 +20,5 @@ GitHub API limits apply. The tool works with public repositories and published r
 ## Support maintenance
 
 If this tool helps your work, you can make a one-time contribution or support ongoing maintenance through [GitHub Sponsors](https://github.com/sponsors/defcron).
+
+[Near Miss build write-up](docs/near-miss.md)
