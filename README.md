@@ -16,3 +16,7 @@ The sample checks [jq 1.8.1](https://github.com/jqlang/jq/releases/tag/jq-1.8.1)
 Use exit code 0 to continue a release workflow. Exit code 2 means a requirement differs, 3 means evidence was unavailable, and 130 means the operator stopped the run. Send Ctrl+C or SIGTERM to stop a check. The trace records whether a request was retried and why the run stopped. The program writes the report to the path you provide.
 
 GitHub API limits apply. The tool works with public repositories and published releases. Contact [Jeremy Carter](mailto:jeremy@jeremycarter.ca).
+
+## Support maintenance
+
+If this tool helps your work, you can make a one-time contribution or support ongoing maintenance through [GitHub Sponsors](https://github.com/sponsors/defcron).
